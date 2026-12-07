@@ -602,6 +602,27 @@
                             "displayName": "Authorized tag hash",
                             "type": "QString",
                             "defaultValue": ""
+                        },
+                        {
+                            "id": "667c9486-4aaf-444e-94e0-f2cf74186342",
+                            "name": "accessMode",
+                            "displayName": "Charging access",
+                            "type": "QString",
+                            "defaultValue": "rfid",
+                            "possibleValues": [
+                                {
+                                    "value": "rfid",
+                                    "displayName": "RFID or app"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "8ba80ed5-2634-4ba0-bb56-fa9d2ae3e18c",
+                            "name": "rfidEnrollmentAvailable",
+                            "displayName": "RFID enrollment available",
+                            "type": "bool",
+                            "cached": false,
+                            "defaultValue": false
                         }
                     ],
                     "actionTypes": [

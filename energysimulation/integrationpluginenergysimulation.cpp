@@ -250,6 +250,16 @@ void IntegrationPluginEnergySimulation::setupThing(ThingSetupInfo *info)
             thing->setStateMaxValue(wallboxMaxChargingCurrentStateTypeId, thing->setting(wallboxSettingsMaxChargingCurrentUpperLimitParamTypeId));
         } else {
             thing->setStateMaxValue(wallboxRfidMaxChargingCurrentStateTypeId, thing->setting(wallboxRfidSettingsMaxChargingCurrentUpperLimitParamTypeId));
+            thing->setStateValue(wallboxRfidAccessModeStateTypeId, "rfid");
+            updateRfidEnrollmentAvailability(thing);
+            connect(thing, &Thing::stateValueChanged, this,
+                    [this, thing](const StateTypeId &stateTypeId, const QVariant &, const QVariant &,
+                                  const QVariant &, const QVariantList &) {
+                if (stateTypeId == wallboxRfidConnectedStateTypeId
+                        || stateTypeId == wallboxRfidPluggedInStateTypeId) {
+                    updateRfidEnrollmentAvailability(thing);
+                }
+            });
         }
 
         connect(info->thing(), &Thing::settingChanged, this, [this, thing](const ParamTypeId &settingTypeId, const QVariant &value){
@@ -1417,6 +1427,17 @@ void IntegrationPluginEnergySimulation::detachVehicleFromCharger(Thing *charger)
                                   << "vehicleThingId:" << vehicle->id()
                                   << "chargerName:" << charger->name()
                                   << "chargerThingId:" << charger->id();
+}
+
+void IntegrationPluginEnergySimulation::updateRfidEnrollmentAvailability(Thing *charger)
+{
+    if (!charger || charger->thingClassId() != wallboxRfidThingClassId) {
+        return;
+    }
+
+    const bool available = charger->stateValue(wallboxRfidConnectedStateTypeId).toBool()
+            && !charger->stateValue(wallboxRfidPluggedInStateTypeId).toBool();
+    charger->setStateValue(wallboxRfidRfidEnrollmentAvailableStateTypeId, available);
 }
 
 double IntegrationPluginEnergySimulation::updateEvBatteryStateFromElapsedEnergy(Thing *vehicle, double requestedPower, double hours)
