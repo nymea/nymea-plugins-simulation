@@ -60,6 +60,7 @@ private:
     Thing *resolveConnectedCharger(Thing *vehicle) const;
     void attachVehicleToCharger(Thing *charger, Thing *vehicle);
     void detachVehicleFromCharger(Thing *charger);
+    void updateRfidEnrollmentAvailability(Thing *charger);
     double updateEvBatteryStateFromElapsedEnergy(Thing *vehicle, double requestedPower, double hours);
     void syncVehicleCapacityState(Thing *vehicle);
     void syncVehicleBatteryState(Thing *vehicle);
